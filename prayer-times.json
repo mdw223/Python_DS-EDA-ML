@@ -1,0 +1,80 @@
+[
+    {
+        "day": "Jumada al-thani \n                    8,\n                    1448 Hijri",
+        "title": "Prayer",
+        "prayer_times": {
+            "Prayer": "Fajr",
+            "Adhan": "5:40 AM",
+            "Iqamah": "6:00 AM"
+        }
+    }
+][
+    {
+        "day": "Jumada al-thani \n                    8,\n                    1448 Hijri",
+        "prayer_times": [
+            {
+                "Prayer": "Fajr",
+                "Adhan": "5:40 AM",
+                "Iqamah": "6:00 AM"
+            },
+            {
+                "Prayer": "Shuruq",
+                "Adhan": "6:54 AM"
+            },
+            {
+                "Prayer": "Dhuhr",
+                "Adhan": "12:01 PM",
+                "Iqamah": "1:35 PM"
+            },
+            {
+                "Prayer": "Asr",
+                "Adhan": "2:45 PM",
+                "Iqamah": "3:30 PM"
+            },
+            {
+                "Prayer": "Maghrib",
+                "Adhan": "5:06 PM",
+                "Iqamah": "5:16 PM"
+            },
+            {
+                "Prayer": "Isha",
+                "Adhan": "6:20 PM",
+                "Iqamah": "7:30 PM"
+            }
+        ]
+    }
+][
+    {
+        "prayer_times": [
+            {
+                "Prayer": "Fajr",
+                "Adhan": "5:40 AM",
+                "Iqamah": "6:00 AM"
+            },
+            {
+                "Prayer": "Shuruq",
+                "Adhan": "6:54 AM"
+            },
+            {
+                "Prayer": "Dhuhr",
+                "Adhan": "12:01 PM",
+                "Iqamah": "1:35 PM"
+            },
+            {
+                "Prayer": "Asr",
+                "Adhan": "2:45 PM",
+                "Iqamah": "3:30 PM"
+            },
+            {
+                "Prayer": "Maghrib",
+                "Adhan": "5:06 PM",
+                "Iqamah": "5:16 PM"
+            },
+            {
+                "Prayer": "Isha",
+                "Adhan": "6:20 PM",
+                "Iqamah": "7:30 PM"
+            }
+        ]
+    }
+]
