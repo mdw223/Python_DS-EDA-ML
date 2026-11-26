@@ -6,3 +6,6 @@ jupyter
 scikit-learn
 statsmodels
 scrapy
+geopandas
+shapely
+geodatasets
