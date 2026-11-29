@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LangGraph — Elevator Pitch</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; }
+  body {
+    font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #e6ecff;
+    background: #070b1a;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    overflow: hidden;
+  }
+  .slide {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    padding: 48px 56px 40px;
+    background:
+      radial-gradient(900px 500px at 85% 20%, rgba(124, 92, 255, 0.22), transparent 60%),
+      radial-gradient(700px 500px at 10% 100%, rgba(0, 212, 255, 0.16), transparent 60%),
+      linear-gradient(160deg, #0a1030 0%, #070b1a 60%);
+    display: grid;
+    grid-template-columns: 1fr 560px;
+    grid-template-rows: 1fr auto;
+    column-gap: 40px;
+    row-gap: 22px;
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at 60% 40%, black 30%, transparent 80%);
+    pointer-events: none;
+  }
+  .left { position: relative; display: flex; flex-direction: column; }
+  .eyebrow {
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    font-weight: 600;
+  }
+  h1 {
+    margin-top: 10px;
+    font-size: 92px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, #ffffff 0%, #a5b4fc 55%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tagline {
+    margin-top: 16px;
+    font-size: 26px;
+    line-height: 1.3;
+    color: #c7d2fe;
+    font-weight: 500;
+    max-width: 600px;
+  }
+  .tagline b { color: #fff; font-weight: 700; }
+  .chips { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(165, 180, 252, 0.35);
+    background: rgba(99, 102, 241, 0.12);
+    color: #e0e7ff;
+  }
+  .chip i {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: 1px;
+  }
+  .code {
+    margin-top: auto;
+    border-radius: 14px;
+    background: rgba(5, 8, 22, 0.85);
+    border: 1px solid rgba(125, 211, 252, 0.2);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 20px 50px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+  .code-bar {
+    display: flex; align-items: center; gap: 7px;
+    padding: 9px 14px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 12px; color: #64748b;
+  }
+  .code-bar span { width: 10px; height: 10px; border-radius: 50%; }
+  .code-bar em { margin-left: 8px; font-style: normal; }
+  pre {
+    padding: 14px 18px 16px;
+    font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", Menlo, monospace;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+  .k { color: #c084fc; }
+  .f { color: #7dd3fc; }
+  .s { color: #86efac; }
+  .c { color: #fbbf24; }
+  .right { position: relative; display: flex; align-items: center; justify-content: center; }
+  .right svg { width: 560px; height: 470px; overflow: visible; }
+  .built {
+    grid-column: 1 / -1;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto repeat(5, 1fr);
+    gap: 12px;
+    align-items: stretch;
+  }
+  .built-label {
+    display: flex; align-items: center;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    font-weight: 700;
+    padding-right: 6px;
+    writing-mode: horizontal-tb;
+  }
+  .card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.09);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 14px var(--accent);
+  }
+  .card h3 { font-size: 15.5px; font-weight: 700; color: #f8fafc; }
+  .card p { margin-top: 3px; font-size: 13px; color: #94a3b8; }
+  .footer {
+    position: absolute;
+    right: 56px; top: 50px;
+    font-size: 13px;
+    color: #64748b;
+    text-align: right;
+    line-height: 1.5;
+  }
+  .footer b { color: #cbd5e1; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="footer"><b>Malik Wensman</b><br>CSC 251 · Package Pitch</div>
+
+  <section class="left">
+    <div class="eyebrow">Python package · Agent orchestration</div>
+    <h1>LangGraph</h1>
+    <p class="tagline">Build AI agents as <b>graphs</b>: shared state, nodes that do the work, and edges <b>you</b> control.</p>
+
+    <div class="chips">
+      <span class="chip"><i style="background:#22d3ee"></i>State</span>
+      <span class="chip"><i style="background:#818cf8"></i>Nodes</span>
+      <span class="chip"><i style="background:#c084fc"></i>Edges</span>
+      <span class="chip"><i style="background:#f472b6"></i>Conditional edges</span>
+      <span class="chip"><i style="background:#34d399"></i>Tools</span>
+    </div>
+
+    <div class="code">
+      <div class="code-bar">
+        <span style="background:#f87171"></span><span style="background:#fbbf24"></span><span style="background:#34d399"></span>
+        <em>agent.py</em>
+      </div>
+<pre><span class="k">graph</span> = <span class="f">StateGraph</span>(AgentState)
+graph.<span class="f">add_node</span>(<span class="s">"agent"</span>, call_llm)
+graph.<span class="f">add_node</span>(<span class="s">"tools"</span>, <span class="f">ToolNode</span>(tools))
+graph.<span class="f">add_edge</span>(<span class="c">START</span>, <span class="s">"agent"</span>)
+graph.<span class="f">add_conditional_edges</span>(<span class="s">"agent"</span>, should_continue,
+    {<span class="s">"continue"</span>: <span class="s">"tools"</span>, <span class="s">"end"</span>: <span class="c">END</span>})
+graph.<span class="f">add_edge</span>(<span class="s">"tools"</span>, <span class="s">"agent"</span>)
+app = graph.<span class="f">compile</span>()</pre>
+    </div>
+  </section>
+
+  <section class="right">
+    <svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gAgent" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6366f1"/>
+          <stop offset="1" stop-color="#a855f7"/>
+        </linearGradient>
+        <linearGradient id="gTools" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#059669"/>
+          <stop offset="1" stop-color="#22d3ee"/>
+        </linearGradient>
+        <linearGradient id="gEdge" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7dd3fc"/>
+          <stop offset="1" stop-color="#c084fc"/>
+        </linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="10" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#c4b5fd"/>
+        </marker>
+        <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#5eead4"/>
+        </marker>
+      </defs>
+
+      <!-- shared state panel -->
+      <g>
+        <rect x="8" y="150" width="150" height="128" rx="14" fill="rgba(34,211,238,0.06)" stroke="#22d3ee" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+        <text x="83" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#67e8f9" letter-spacing="2">STATE</text>
+        <g font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#a5f3fc">
+          <text x="24" y="204">messages: [</text>
+          <text x="36" y="224">Human,</text>
+          <text x="36" y="242">AI, Tool…</text>
+          <text x="24" y="262">]</text>
+        </g>
+        <path d="M158 214 L 288 214" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="3 4"/>
+      </g>
+
+      <!-- START -->
+      <g filter="url(#softglow)">
+        <rect x="320" y="10" width="120" height="44" rx="22" fill="#0b1229" stroke="#7dd3fc" stroke-width="2"/>
+        <text x="380" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#e0f2fe" letter-spacing="1">START</text>
+      </g>
+      <path d="M380 56 L380 160" stroke="#a5b4fc" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+      <!-- agent node -->
+      <rect x="290" y="170" width="180" height="88" rx="18" fill="url(#gAgent)" opacity="0.55" filter="url(#glow)"/>
+      <rect x="290" y="170" width="180" height="88" rx="18" fill="url(#gAgent)"/>
+      <text x="380" y="208" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">agent</text>
+      <text x="380" y="234" text-anchor="middle" font-size="14" fill="#e9d5ff">LLM decides</text>
+
+      <!-- agent -> tools (loop out) -->
+      <path d="M472 236 C 545 260, 545 330, 485 350" stroke="#c4b5fd" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+      <text x="548" y="294" font-size="13" font-weight="600" fill="#c4b5fd" text-anchor="end" transform="rotate(90 548 294)">tool call</text>
+
+      <!-- tools node -->
+      <rect x="300" y="330" width="170" height="70" rx="16" fill="url(#gTools)" opacity="0.5" filter="url(#glow)"/>
+      <rect x="300" y="330" width="170" height="70" rx="16" fill="url(#gTools)"/>
+      <text x="385" y="363" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">tools</text>
+      <text x="385" y="386" text-anchor="middle" font-size="13" fill="#ccfbf1">search · save · retrieve</text>
+
+      <!-- tools -> agent (loop back) -->
+      <path d="M318 330 C 270 310, 262 280, 292 258" stroke="#5eead4" stroke-width="3" fill="none" marker-end="url(#arrowG)"/>
+      <text x="250" y="312" font-size="13" font-weight="600" fill="#5eead4" text-anchor="middle">result</text>
+
+      <!-- agent -> END -->
+      <path d="M470 196 C 520 180, 530 120, 498 92" stroke="#f9a8d4" stroke-width="2.5" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+      <g filter="url(#softglow)">
+        <rect x="455" y="48" width="96" height="40" rx="20" fill="#0b1229" stroke="#f472b6" stroke-width="2"/>
+        <text x="503" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#fce7f3" letter-spacing="1">END</text>
+      </g>
+      <text x="540" y="150" font-size="13" font-weight="600" fill="#f9a8d4" text-anchor="start">done</text>
+
+      <!-- loop badge -->
+      <g>
+        <rect x="150" y="410" width="290" height="40" rx="20" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)"/>
+        <text x="295" y="435" text-anchor="middle" font-size="14" fill="#cbd5e1"><tspan fill="#c4b5fd" font-weight="700">↻ loop</tspan> until the agent says done</text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="built">
+    <div class="built-label">What I built</div>
+    <div class="card" style="--accent:#22d3ee"><h3>Plain-Python graphs</h3><p>routing, loops, a guessing game</p></div>
+    <div class="card" style="--accent:#818cf8"><h3>Chatbot + memory</h3><p>message history in State</p></div>
+    <div class="card" style="--accent:#c084fc"><h3>ReAct agent</h3><p>tool calls in a loop</p></div>
+    <div class="card" style="--accent:#f472b6"><h3>Drafter agent</h3><p>edits and saves documents</p></div>
+    <div class="card" style="--accent:#34d399"><h3>RAG resume agent</h3><p>Chroma search over a PDF</p></div>
+  </section>
+
+</div>
+</body>
+</html>
